@@ -1,0 +1,54 @@
+public abstract class Creature {
+    private float Health;
+    private float Attack;
+    private float Defence;
+
+    float minHealth = 0.5f;
+    float maxHealth = 1f;
+    float HPStat = MyRandom.randomFloat(minHealth, maxHealth);
+    float minAtk = 0.5f;
+    float maxAtk = 1f;
+    float AtkStat = MyRandom.randomFloat(minAtk, maxAtk);
+    float minDef = 0.5f;
+    float maxDef = 1f;
+    float DefStat = MyRandom.randomFloat(minDef, maxDef);
+
+
+    public void Creature(int level) {
+        Defence = ((20 + level) * DefStat );
+        Attack = ((20 + level) * AtkStat );
+        Health = ((20 + level) * HPStat );
+    }
+
+
+
+    private String name;
+
+    public Creature(String name) {
+        this.name = name;
+    }
+
+    // This is the method you are trying to call
+    public String getName() {
+        return name;
+    }
+
+    public void addPoints(float pointsToAdd) {
+        Health += pointsToAdd;
+        if (Health < 0) {
+            Health = 0;
+        }
+    }
+
+    public void removePoints(float pointsToRemove) {
+        addPoints(-pointsToRemove);
+    }
+
+    public float getNumPoints() {
+        return Health;
+    }
+}
+
+
+
+

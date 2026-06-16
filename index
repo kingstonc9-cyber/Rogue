@@ -1,0 +1,21 @@
+public class WaterCreature extends Creature{
+
+
+    private float MaxHealth;
+    private float Attack;
+    private float Defence;
+
+    // FireCreature settings (Stats)
+    float minDef = 1f;
+    float maxDef = 1.4f;
+    float DefStat = MyRandom.randomFloat(minDef, maxDef);
+
+
+    public void FireCreature(int level) {
+        Defence = ((25 + level) * DefStat );
+        Attack = ((20 + level) * AtkStat );
+        MaxHealth = ((20 + level) * HPStat );
+    }
+
+
+}

@@ -1,0 +1,42 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Player {
+    private ArrayList<Creature> myCreatures = new ArrayList<>();
+    int MaxCreaturesOnTeam = 6;
+    int CreaturesOnTeam = myCreatures.size();
+
+    public void setupStarter() {
+        if (CreaturesOnTeam == 0) {
+            new Game.StarterPick();
+            CreaturesOnTeam = CreaturesOnTeam + 1;
+        }
+    }
+
+    public void Catch(Creature OpposingCreature) {
+        if (CreaturesOnTeam <= MaxCreaturesOnTeam) {
+            addCreature(OpposingCreature);
+        }
+    }
+
+    public void addCreature(Creature a) {
+        myCreatures.add(a);
+    }
+    public void printTeam() {
+
+        // This says: "For every Creature (named 'c') inside 'myCreatures'..."
+        for (Creature c : myCreatures) {
+            System.out.println("- " + c.getName());
+        }
+    }
+
+}
+
+
+
+
+
+
+
+

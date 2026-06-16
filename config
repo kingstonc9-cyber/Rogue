@@ -1,0 +1,86 @@
+public class World {
+    int Stage = 0;
+    static int NewChange = 20;
+    static int number;
+    static int minInclusive = 1;
+    static int maxExclusive = 3;
+
+    public static int StageControl(int CurrentArea) {
+        number = MyRandom.randomInt(minInclusive, maxExclusive);
+
+        while (number == CurrentArea){
+            number = MyRandom.randomInt(minInclusive, maxExclusive);
+        }
+        AreaChange(number);
+        return (number);
+    }
+    public static void AreaChange(int number){
+        String Area = "Fields";
+
+        if (number == 0){
+            Area = "Town";
+            minInclusive = 1;
+            maxExclusive = 3;
+            number = MyRandom.randomInt(minInclusive, maxExclusive);
+            if (number == 1 ){
+                //Spawn Green
+            }
+            else if (number == 2){
+                //Spawn Red
+            }
+            //Spawn Blue
+        }
+        else if (number == 1){
+            Area = "Forest";
+            minInclusive = 1;
+            maxExclusive = 4;
+            number = MyRandom.randomInt(minInclusive, maxExclusive);
+            if (number == 1 || number == 2){
+                //Spawn Green
+            }
+            else if (number == 3){
+                //Spawn Red
+            }
+            //Spawn Blue
+        }
+        else if (number == 2){
+            Area = "River";
+            minInclusive = 1;
+            maxExclusive = 4;
+            number = MyRandom.randomInt(minInclusive, maxExclusive);
+            if (number == 1 || number == 2){
+                //Spawn Blue
+            }
+            else if (number == 3){
+                //Spawn Red
+            }
+            //Spawn Green
+        }
+        else if (number == 3){
+            Area = "Savanna";
+            minInclusive = 1;
+            maxExclusive = 4;
+            number = MyRandom.randomInt(minInclusive, maxExclusive);
+            if (number == 1 || number == 2){
+                //Spawn Red
+            }
+            else if (number == 3){
+                //Spawn Blue
+            }
+            //Spawn Green
+        }
+
+        System.out.println("Entering new area: " + Area );
+
+    }
+
+
+/*
+East: Air — Representing sunrise, beginnings, and the breath.
+South: Fire — Associated with the heat of the midday sun and passion.
+West: Water — Linked to the ocean (to the west of Europe) and emotions.
+North: Earth — Representing the cold, stable ground and wisdom.
+ */
+
+
+}

@@ -1,0 +1,81 @@
+import java.sql.SQLOutput;
+import java.util.ArrayList;
+
+public class Game {
+    int Stage = 0;
+    int AreaChange = 0;
+    int AreaNumber = 0;
+
+    public static class StarterPick() {
+        //pick a starter
+        Creature starter = null;
+        int player_choice = Input.getUserInt(1, 3, "Pick a starter");
+
+        if(player_choice == 1){
+            Creature starter = new FireCreature();
+        }
+        else if(player_choice == 2){
+            Creature starter = new WaterCreature();
+        }
+        else {
+            Creature starter = new GrassCreature();
+        }
+
+        // Use the method we built in the Player class earlier
+        Player.Catch(starter);
+
+        System.out.println(starter + " has been added to your team!");
+
+    }
+
+
+    public void run(int AreaChange) {
+        while (Stage <= 100) {
+            AreaNumber = World.StageControl(AreaNumber);
+            AreaChange = AreaChange + 20;
+
+        }
+        System.out.println("Game Completed");
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
